@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loading Animation Simulator</title>
+</head>
+<body style="font-family: monospace; text-align: center; padding-top: 100px; background-color: #f4f4f4;">
+
+  <div id="loader" style="font-size: 2rem; margin-bottom: 20px;">Loading...</div>
+  <div id="status">Please wait</div>
+
+  <script>
+    function runLoadingAnimation() {
+      // Gets the "loader" div from the html
+      const loader = document.getElementById("loader");
+      // Gets the "status" div, so at the end we can change the "Please wait" text
+      const status = document.getElementById("status");
+      
+      // This is a list of different symbols that is used to create the animation
+      const frames = ["⏳", "⌛", ".", "..", "..."];
+      // Keeps count of each item when going through the list
+      let index = 0;
+      // Keeps count of how many times we have gone through the whole list
+      let cycleCount = 0;
+      // Sets the maximum cycles that we want the list to be iterated
+      const maxCycles = 10;
+
+      // setInterval initiates the loop and tells it how often to run in milliseconds 
+      const interval = setInterval(() => {
+        // This loads the next emoji from the list 
+        loader.textContent = frames[index % frames.length];
+        index++;
+        // Adds 1 to "cycleCount" each time the loop goes through "0", meaning that it finished one full loop
+        // of all the frames in the list
+        if (index % frames.length === 0) {
+          cycleCount++;
+        }
+        // Once "cycleCount" gets to the maximum that we set in "maxCycles", the loop ends
+        if (cycleCount >= maxCycles) {
+          clearInterval(interval);
+          // Once done, the "loader" and "status" print on the screen whatever we assign to them below 
+          loader.textContent = "✅";
+          status.textContent = "Done!";
+        }
+      // 500 means the code runs inside the loop every 500 milliseconds
+      }, 500);
+    }
+
+    // Calling the function
+    runLoadingAnimation();
+  </script>
+
+</body>
+</html>
